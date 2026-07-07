@@ -12,9 +12,10 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseInMemoryDatabase("AppDb"));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("AppDb"));
 
+
+//Adding own services
 builder.Services.AddScoped<ITenantContext, GetCompanyFromHeader>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 
