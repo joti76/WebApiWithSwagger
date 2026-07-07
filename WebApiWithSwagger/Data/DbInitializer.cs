@@ -8,15 +8,15 @@ namespace WebApiWithSwagger.Data
         {
             if (context.Companies.Any()) return;
 
-            var acme = new Company { Id = 1, Name = "Acme Corp" };
-            var globex = new Company { Id = 2, Name = "Globex Inc" };
+            var comp1 = new Company { Id = 1, Name = "Company 1" };
+            var comp2 = new Company { Id = 2, Name = "Company 2" };
 
-            context.Companies.AddRange(acme, globex);
+            context.Companies.AddRange(comp1, comp2);
 
             context.Customers.AddRange(
-                new Customer { Id = 1, Name = "John Doe", Email = "john@acme.com", CompanyId = 1, IsActive = true },
-                new Customer { Id = 2, Name = "Alice Brown", Email = "alice@acme.com", CompanyId = 1, IsActive = true },
-                new Customer { Id = 3, Name = "Bob Stone", Email = "bob@globex.com", CompanyId = 2, IsActive = true }
+                new Customer { Id = 1, Name = "Markus", Email = "markus@comp1.com", CompanyId = 1, IsActive = true },
+                new Customer { Id = 2, Name = "Kostas", Email = "kostas@comp1.com", CompanyId = 1, IsActive = true },
+                new Customer { Id = 3, Name = "Bob", Email = "bob@comp2.com", CompanyId = 2, IsActive = true }
             );
 
             context.SaveChanges();

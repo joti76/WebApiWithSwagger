@@ -29,7 +29,7 @@ builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 
-//Add to the database
+//Add intial data to the database
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
